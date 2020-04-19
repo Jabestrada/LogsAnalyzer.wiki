@@ -1,5 +1,3 @@
-# Implementing BaseLogAnalyzer 
-
 **TL;DR version**
 1. Create a class that inherits from BaseLogAnalyzer (LogsAnalyzer.Infrastructure assembly).
 2. Override Analyze method where you evaluate if the current log entry is of interest to your component. Return true if so, otherwise return false.

@@ -6,7 +6,7 @@
 
 **Detailed version**
 
-The **BaseLogAnalyzer** abstract class resides in the **LogsAnalyzer.Infrastructure assembly** and is the super class for LogAnalyzer components. The minimal interface is as follows:
+The **BaseLogAnalyzer** abstract class resides in the **LogsAnalyzer.Infrastructure assembly** and is the super class for LogAnalyzer components. The minimum interface is as follows:
 * bool Analyze(string lineText, long lineNumber, string sourceName)
 * List &lt;BaseAnalysisResult&gt; Results
 
@@ -19,16 +19,20 @@ Below is a sample implementation that demonstrates the points discussed above:
     using LogAnalyzer.Infrastructure.Analysis;
     using System;
     using System.Text.RegularExpressions;
-    public class RegexPatternMatchAnalyzer : BaseLogAnalyzer {
-        private const int REGEX_MATCH_TIMEOUT = 3;
+
+    public class RegexPatternMatchAnalyzer : BaseLogAnalyzer { 
         public readonly string RegexPattern;
+        
+        private const int REGEX_MATCH_TIMEOUT = 3;
         private Regex _regex;
+
         public RegexPatternMatchAnalyzer(string regexPattern) {
             RegexPattern = regexPattern;
             _regex = new Regex(regexPattern, RegexOptions.IgnoreCase | 
                                              RegexOptions.Compiled, 
                                TimeSpan.FromSeconds(REGEX_MATCH_TIMEOUT));
         }
+
         public override bool Analyze(string lineText, long lineNumber, string sourceName) {
             Match m = null;
             try {

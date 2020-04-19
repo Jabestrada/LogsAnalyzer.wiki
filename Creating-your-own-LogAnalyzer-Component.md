@@ -1,0 +1,12 @@
+Creating your own LogAnalyzer component involves two steps:
+1. Implement **BaseLogAnalyzer** and write your override for the Analyze method.
+2. Implement **BaseTreeViewRenderer** and write you override for the Render method; this step is optional in which case the framework will render your Analyzer results in a generic manner. If you want more flexibility on how your analysis results gets rendered, then implementing **BaseTreeViewRenderer** is the way to go.
+
+# Implementing BaseLogAnalyzer 
+
+The BaseLogAnalyzer abstract class resides in the **LogsAnalyzer.Infrastructure assembly** and is the super class for LogAnalyzer components. The minimal interface is as follows:
+* bool Analyze(string lineText, long lineNumber, string sourceName)
+* List &lt;BaseAnalysisResult&gt; Results
+
+During run-time, the framework will read the source file(s) and pass each line sequentially to the Analyze method of each LogAnalyzer component, along with the line number and the source (which is usually the log's file name). If a LogAnalyzer finds the current log entry relevant to its purpose (e.g. found a particular substring or matched a given regular expression), then the component should return true. By default, the framework will continue to pass the same log entry to the next LogAnalyzer component regardless whether the previous component returned true or false. But by defining a short-circuit chain (via configuration), the framework will disregard other components in the chain if a preceding one returned false for a particular log entry.
+

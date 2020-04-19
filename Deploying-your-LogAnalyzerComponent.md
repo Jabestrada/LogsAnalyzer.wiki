@@ -1,0 +1,1 @@
+After having written your custom implementations of [BaseLogAnalyzer](https://github.com/Jabestrada/LogsAnalyzer/wiki/Implementing-BaseLogAnalyzer) and [BaseTreeViewRenderer](https://github.com/Jabestrada/LogsAnalyzer/wiki/Implementing-BaseTreeViewRenderer), the final step is to deploy these custom components so that they integrate into the Windows Forms user  interface.

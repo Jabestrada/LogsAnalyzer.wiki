@@ -1,12 +1,12 @@
 **TL;DR version**
-1. Create a class that inherits from BaseLogAnalyzer (LogsAnalyzer.Infrastructure assembly).
-2. Override Analyze method where you evaluate if the current log entry is of interest to your component. Return true if so, otherwise return false.
-3. Store each analysis result in Results property; you'll access those results during UI-rendering.
+1. Create a class that inherits from **BaseLogAnalyzer** (**LogsAnalyzer.Infrastructure assembly**).
+2. Override **Analyze method** where you evaluate if the current log entry is of interest to your component. Return true if so, otherwise return false.
+3. Store each analysis result in **Results property**; you'll access those results during UI-rendering.
 
 
 **Detailed version**
 
-The BaseLogAnalyzer abstract class resides in the **LogsAnalyzer.Infrastructure assembly** and is the super class for LogAnalyzer components. The minimal interface is as follows:
+The **BaseLogAnalyzer** abstract class resides in the **LogsAnalyzer.Infrastructure assembly** and is the super class for LogAnalyzer components. The minimal interface is as follows:
 * bool Analyze(string lineText, long lineNumber, string sourceName)
 * List &lt;BaseAnalysisResult&gt; Results
 

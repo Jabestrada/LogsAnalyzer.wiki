@@ -14,6 +14,8 @@ During run-time, the framework will read the source file(s) and pass each line s
 
 The **List &lt;BaseAnalysisResult&gt; Results** property is intended to store analysis results which will be the basis for UI display during the rendering phase. During render time, you will have access to the same property and write your custom logic on how to display those results in the UI.
 
+Your BaseLogAnalyzer implementation can also receive constructor parameters which are specified in the configuration file and passed to your component by the framework during instantiation. More information on how to work with the configuration files can be found in the [Deployment section](https://github.com/Jabestrada/LogsAnalyzer/wiki/Deploying-your-LogAnalyzerComponent) of this wiki.
+
 Below is a sample implementation that demonstrates the points discussed above:
 
     using LogAnalyzer.Infrastructure.Analysis;

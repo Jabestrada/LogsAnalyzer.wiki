@@ -11,7 +11,7 @@ After [implementing BaseLogAnalyzer](https://github.com/Jabestrada/LogsAnalyzer/
 * **void SetAnalyzer(BaseLogAnalyzer)** - The framework uses this method to pass in the BaseLogAnalyzer instance that generated the analysis results. Implementers simply cast the BaseLogAnalyzer parameter to the specific custom implementation type in order to gain access to the **Results** collection within the Render method.
 * **TreeNode Render()** - should return the root node that contains the logs analysis results. This root node may have child nodes of any practical depth as dictated by your rendering logic. BaseTreeViewRenderer also provides helpers functions for conveniently creating nodes along with common context-menu operations.
 
-Below is the implementation of RegexPatternAnalysisTreeViewRenderer:
+Below is the implementation of RegexPatternAnalysisTreeViewRenderer that illustrates the points discussed above:
 
     using LogsAnalyzer.Infrastructure.Analysis;
     using LogsAnalyzer.Infrastructure.Analysis.PatternMatch;
@@ -31,7 +31,7 @@ Below is the implementation of RegexPatternAnalysisTreeViewRenderer:
                 return CreateNode($"No matches found for {Analyzer.DisplayName} using pattern \"{Analyzer.RegexPattern}\"");
             }
 
-             var rootNode = CreateNode($"{Analyzer.DisplayName} matches found using pattern \"{Analyzer.RegexPattern}\": {Analyzer.Results.Count}");
+            var rootNode = CreateNode($"{Analyzer.DisplayName} matches found using pattern \"{Analyzer.RegexPattern}\": {Analyzer.Results.Count}");
             var matchesBySource = Analyzer.Results.GroupBy(e => e.Source,
                                                          (key, g) => new {
                                                              Source = key,
